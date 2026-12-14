@@ -1,0 +1,8 @@
+{
+  "name": "baseera",
+  "description": "منصة بصيرة التعليمية لتعلّم هندسة الأوامر الاحترافية في كلود وشات جي بي تي وجيميناي وإيليفن لابز.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

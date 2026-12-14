@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Homepage 5-slide presentation, animated background style, and theme settings controlled from the Teacher Studio.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 60 },
+        "heroTagline": { "type": "string", "maxLength": 240 },
+        "backgroundStyle": { "type": "string", "enum": ["neural-waves", "geometric-orbs", "prism-grid", "calm-aurora"] },
+        "accentTheme": { "type": "string", "enum": ["teal-sapphire", "emerald-slate", "amber-indigo", "azure-gold"] },
+        "slides": { "type": "array", "description": "Array of 5 homepage slides with title, subtitle, description, imageUrl, ctaText." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "heroTagline", "backgroundStyle", "accentTheme", "slides", "updatedAt"]
+    },
+    "TeacherAuthConfig": {
+      "title": "TeacherAuthConfig",
+      "description": "Protected teacher access code configuration.",
+      "type": "object",
+      "properties": {
+        "accessCode": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["accessCode", "updatedAt"]
+    },
+    "TeacherRegistry": {
+      "title": "TeacherRegistry",
+      "description": "Verified teacher role marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "accessCode": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accessCode", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account metadata including middle school grade level.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["learner", "teacher"] },
+        "grade": { "type": "string", "enum": ["1", "2", "3", "all"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "grade", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "PII-free public leaderboard entry containing only display name and completion percentages.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "overallPercent": { "type": "number" },
+        "completedVideosCount": { "type": "number" },
+        "passedQuizzesCount": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "overallPercent", "completedVideosCount", "passedQuizzesCount", "isPublic", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Middle school grade-specific course with videos, PDF lesson files, and quiz questions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gradeLevel": { "type": "string", "enum": ["1", "2", "3"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "shortDesc": { "type": "string", "maxLength": 400 },
+        "fullDetails": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "animationStyle": { "type": "string", "maxLength": 40 },
+        "accentColor": { "type": "string", "maxLength": 40 },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "videos": { "type": "array" },
+        "pdfs": { "type": "array" },
+        "quiz": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "gradeLevel", "title", "subjectName", "shortDesc", "fullDetails", "imageUrl", "animationStyle", "accentColor", "order", "isPublished", "videos", "pdfs", "quiz", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Learner video watch progress and per-video quiz results per course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "watchedVideoIds": { "type": "array" },
+        "progressPercent": { "type": "number" },
+        "quizScore": { "type": "number" },
+        "quizPassed": { "type": "boolean" },
+        "videoQuizResults": { "type": "object", "description": "Per-video quiz scores, pass states, and selected answers." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "watchedVideoIds", "progressPercent", "quizScore", "quizPassed", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Learner inquiry to teacher or technical support request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "gradeLevel": { "type": "string", "enum": ["1", "2", "3", "all"] },
+        "category": { "type": "string", "enum": ["teacher", "support"] },
+        "courseId": { "type": "string", "maxLength": 64 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "reply": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderName", "gradeLevel", "category", "courseId", "subject", "message", "reply", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/config/platform": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Platform homepage slides, background style, and theme."
+    },
+    "/config/teacherAuth": {
+      "schema": { "$ref": "#/entities/TeacherAuthConfig" },
+      "description": "Teacher registration access code."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherRegistry" },
+      "description": "Verified teacher registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with grade."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard progress entries (no PII)."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Middle school grade-specific courses."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Learner course progress and quiz results."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Teacher inquiries and technical support tickets."
+    }
+  }
+}
